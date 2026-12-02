@@ -444,6 +444,7 @@ function normalize(c, cases = []) {
     throw new Error("게시일 형식이 올바르지 않습니다.");
   if (existing) {
     if (existing.sectionHeadings) c.sectionHeadings = existing.sectionHeadings;
+    if (existing.caseFaq) c.caseFaq = existing.caseFaq;
     if (existing.sourceCaseId) c.sourceCaseId = existing.sourceCaseId;
     if (existing.intentKeyword) c.intentKeyword = existing.intentKeyword;
     const unchanged = ["title", "summary", "district", "neighborhood", "service"].every(k => c[k] === existing[k]);
@@ -549,7 +550,7 @@ function article(c) {
     thumb = `${url}${representativeImage(c).name}`;
   const { title, description: desc } = pageSeo.caseMetadata(c);
   const baseFaq = serviceQuestions[c.service] || serviceQuestions["pipe-work"];
-  const faq = baseFaq.map(([question, answer], index) => [
+  const faq = c.caseFaq || baseFaq.map(([question, answer], index) => [
     question,
     index === 0
       ? (c.service === "sink-clog" ? `${answer} 이번 ${c.district} ${c.neighborhood} 현장에서 확인한 원인은 다음과 같습니다. ${c.cause}` : `${c.district} ${c.neighborhood} 현장처럼 ${c.symptom} 증상은 원인이 현장마다 다를 수 있습니다. ${answer}`)

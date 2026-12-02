@@ -333,16 +333,23 @@ async function getFile(path) {
     const d = await gh(
       `/contents/${encodeURI(path)}?ref=${encodeURIComponent(BRANCH())}`,
     );
-    return Buffer.from(d.content, "base64").toString("utf8");
+    if (d.encoding === "base64" && typeof d.content === "string" && d.content.length > 0)
+      return Buffer.from(d.content, "base64").toString("utf8");
+    // The Contents endpoint omits inline content for files larger than 1 MB.
+    if (typeof d.sha !== "string" || !/^[0-9a-f]{40}$/.test(d.sha))
+      throw new Error("GitHub 파일 내용을 읽을 수 없습니다: " + path);
+    const blob = await gh("/git/blobs/" + d.sha);
+    if (blob.encoding !== "base64" || typeof blob.content !== "string")
+      throw new Error("GitHub 파일 내용을 읽을 수 없습니다: " + path);
+    return Buffer.from(blob.content, "base64").toString("utf8");
   } catch (e) {
     if (String(e.message).includes("GitHub 오류 404")) return null;
     throw e;
   }
 }
 async function registry() {
-  const raw = await getFile("content/admin-cases.json");
-  if (!raw) return [];
   try {
+    const raw = await getFile("content/admin-cases.json");
     return JSON.parse(raw).map(c => ({ ...c, district: canonicalDistrict(c.district) }));
   } catch {
     throw new Error("현장사례 목록을 읽을 수 없습니다. 기존 사례 보호를 위해 게시를 중단했습니다.");

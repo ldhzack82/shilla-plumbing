@@ -4,4 +4,8 @@
 .quick-region-links a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.35rem .9rem;border:1px solid #bfd3f4;border-radius:999px;background:#fff;color:#12315b;font-size:.93rem;font-weight:850;text-decoration:none;animation:region-text-pulse 2.4s ease-in-out infinite}
 .quick-region-links a:hover,.quick-region-links a:focus-visible{animation:none;color:#1d4ed8;background:#eff6ff;outline:2px solid #2563eb;outline-offset:2px}
 @keyframes region-text-pulse{0%,100%{color:#12315b}50%{color:#1d4ed8;text-shadow:0 0 7px #93c5fd}}
+.quick-region-links a[href="/gangnam/"]{border-color:#12315b;background:#12315b;color:#fff;animation:gangnam-text-flash 3s step-end infinite}
+.quick-region-links a[href="/gangnam/"]:hover,.quick-region-links a[href="/gangnam/"]:focus-visible{animation:none;color:#fff}
+@keyframes gangnam-text-flash{0%,100%{color:#fff}50%{color:#f6d79d}}
 @media(prefers-reduced-motion:reduce){.quick-region-links a{animation:none}}
+@media(prefers-reduced-motion:reduce){.quick-region-links a[href="/gangnam/"]{animation:none}}

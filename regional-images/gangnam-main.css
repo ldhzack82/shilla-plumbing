@@ -1,4 +1,14 @@
 .regional .home-button { padding:.35rem .7rem; border:1px solid #cfdbe4; border-radius:.4rem; font-weight:750; text-decoration:none; }
+.regional .wordmark img { display:block; width:clamp(125px,21vw,188px); height:auto; }
+.regional .site-head nav { gap:.35rem; }
+.regional .site-head nav a { padding:.35rem .65rem; border:1px solid #e5edf7; border-radius:999px; font-weight:750; text-decoration:none; }
+.regional .site-head nav a[aria-current="page"] { color:#fff; background:#2563eb; border-color:#2563eb; }
+.regional .mast { color:#12315b; background:linear-gradient(115deg,#fff,#eff6ff); }
+.regional .mast .eyebrow,.regional .mast .lead { color:#31516e; }
+.regional .mast .call,.regional .gangnam-brand .call { background:#2563eb; color:#fff; }
+.regional .mast .call:hover,.regional .gangnam-brand .call:hover { background:#1d4ed8; }
+.regional .service-card img.service-icon { width:auto; height:64px; margin:1.05rem 1.15rem 0; aspect-ratio:1; padding:.55rem; border-radius:.75rem; background:#eff6ff; }
+.regional .service-card span { color:#1d4ed8; }
 .regional .districts { margin:2.4rem 0; }
 .regional .districts ul { display:flex; flex-wrap:wrap; gap:.45rem; padding:0; margin:.6rem 0 .9rem; list-style:none; }
 .regional .districts li { border:1px solid #dce5e9; border-radius:2rem; padding:.25rem .7rem; background:white; }

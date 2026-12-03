@@ -725,18 +725,24 @@ function hubFiles(cases, changedCases) {
   const cities = [...new Set(cases.filter((c)=>regionForDistrict(c.district)==="gyeonggi").map((c)=>parentCityForDistrict(c.district)).filter(Boolean))];
   for (const city of cities) files.push({path:`${topAreaSlug(city)}/index.html`,content:cityHub(cases,city)});
   files.push(...methodHubs.files(cases, hubCard));
-  const seoulFiles = seoulServiceHubs.renderFiles(cases, (item) => hubCard(item, "/"), serviceNames);
-  const seoulPaths = new Set(seoulFiles.map(file => file.path));
-  const changedSeoulPaths = changedCases && new Set(changedCases.filter(Boolean).flatMap(item => {
+  const localCard = (item) => hubCard(item, "/");
+  const serviceHubFiles = [
+    ...seoulServiceHubs.renderFiles(cases, localCard, serviceNames),
+    ...seoulServiceHubs.renderFiles(cases, localCard, serviceNames,
+      district => regionForDistrict(district) === "gyeonggi" ? topAreaForDistrict(district) : "", districtSlugFor),
+  ];
+  const serviceHubPaths = new Set(serviceHubFiles.map(file => file.path));
+  const changedServiceHubPaths = changedCases && new Set(changedCases.filter(Boolean).flatMap(item => {
     const slug = districtSlugFor(item.district);
-    return [`${slug}/index.html`, `${slug}/${item.service}/index.html`];
+    const city = regionForDistrict(item.district) === "gyeonggi" ? seoulServiceHubs.gyeonggiSlugs[topAreaForDistrict(item.district)] : "";
+    return [...new Set([slug, city].filter(Boolean))].flatMap(key => [`${key}/index.html`, `${key}/${item.service}/index.html`]);
   }));
   for (const file of files) file.content = companyHub.addCompanyGuideLink(file.content);
   files.push({path: companyHub.PATH, content: companyHub.renderCompanyHub(cases)});
   // A city may have cases both with and without a child district. Its combined
   // city hub replaces the district-only hub, rather than writing the same path twice.
-  const generated = files.filter(file => !seoulPaths.has(file.path));
-  generated.push(...seoulFiles.filter(file => !changedSeoulPaths || changedSeoulPaths.has(file.path)));
+  const generated = files.filter(file => !serviceHubPaths.has(file.path));
+  generated.push(...serviceHubFiles.filter(file => !changedServiceHubPaths || changedServiceHubPaths.has(file.path)));
   return [...new Map(generated.map(file => [file.path, file])).values()];
 }
 function setSitemapLastmod(xml, url, date) {
@@ -819,7 +825,7 @@ function updateSitemap(xml, cases) {
   xml = setSitemapLastmod(xml, companyHub.URL, companyDate);
   const existingUrls = new Set([...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]));
   const hubUrls = [...Object.keys(methodHubs.methods).map(key=>`${DOMAIN}/services/${key}/`), companyHub.URL, ...Object.keys(CORE_SERVICE_SEO).map((serviceKey)=>`${DOMAIN}/services/${serviceKey}/`)];
-  for (const slug of Object.keys(seoulServiceHubs.districts)) {
+  for (const slug of [...Object.keys(seoulServiceHubs.districts), ...Object.keys(seoulServiceHubs.gyeonggiCities)]) {
     hubUrls.push(`${DOMAIN}/${slug}/`);
     for (const key of Object.keys(seoulServiceHubs.services)) hubUrls.push(`${DOMAIN}/${slug}/${key}/`);
   }

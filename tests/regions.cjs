@@ -7,7 +7,7 @@ const file = path.join(root, 'api/admin.js');
 const mod = new Module(file, module);
 mod.filename = file;
 mod.paths = module.paths;
-mod._compile(fs.readFileSync(file, 'utf8') + '\nmodule.exports={canonicalDistrict,regionForDistrict,districtSlugFor,normalize,makeIdentity,hubFiles,article,registry};', file);
+mod._compile(fs.readFileSync(file, 'utf8') + '\nmodule.exports={canonicalDistrict,regionForDistrict,districtSlugFor,normalize,makeIdentity,hubFiles,article,registry,updatedFeaturedHubs,updateList};', file);
 const api = mod.exports;
 const read = p => fs.readFileSync(path.join(root, p), 'utf8');
 const cases = JSON.parse(read('content/admin-cases.json'));
@@ -64,6 +64,26 @@ for(const old of ['서울-서초구','경기도-광주시','용인시-수지구'
 }
 // A broken registry must abort publication, never replace the existing cases with an empty list.
 (async()=>{
+  const sample=(district, slug)=>({ ...thumbnailFixture, district, service:'toilet-clog', path:`${slug}/toilet-clog/test-new-hub-case`, date:'2026-12-04', updatedAt:'2026-12-04T12:00:00.000Z', title:'허브 갱신 검증 사례' });
+  const featured=sample('강남구','gangnam'), seoul=sample('용산구','yongsan'), gyeonggi=sample('수원시 팔달구','suwon/paldal');
+  for(const c of [featured,seoul,gyeonggi]){
+    const changed=[...cases,c];
+    assert(api.updateList(read('field-notes/index.html'),changed).includes(c.path+'/'));
+    const regional=api.hubFiles(changed,[c]);
+    const pages=new Map(regional.map(x=>[x.path,x.content]));
+    assert(pages.get('services/toilet-clog/index.html').includes(c.path+'/'));
+    if(c===featured){
+      assert(!pages.has('gangnam/index.html')&&!pages.has('songpa/index.html'));
+      const custom=new Map((await api.updatedFeaturedHubs(changed,[c],read)).map(x=>[x.path,x.content]));
+      for(const p of ['gangnam/index.html','gangnam/toilet-clog/index.html']) assert(custom.get(p).includes(c.path+'/'));
+      assert(custom.get('gangnam/index.html').includes('region-cover-title'));
+      const removed=await api.updatedFeaturedHubs(cases,[c],p=>custom.get(p));
+      assert(removed.every(x=>!x.content.includes(c.path+'/')));
+    }else{
+      const slug=c===seoul?'yongsan':'suwon';
+      for(const p of [`${slug}/index.html`,`${slug}/toilet-clog/index.html`]) assert(pages.get(p).includes(c.path+'/'));
+    }
+  }
   const oldFetch=global.fetch;
   process.env.GITHUB_REPO='test/test';
   global.fetch=async()=>({ok:true,json:async()=>({content:Buffer.from('invalid json').toString('base64')})});

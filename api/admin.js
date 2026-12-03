@@ -713,6 +713,34 @@ function regionHub(cases, region) {
 }
 const methodHubs = require("../lib/method-hubs");
 const seoulServiceHubs = require("../lib/seoul-service-hubs");
+const featuredDistricts = new Set(["강남구", "송파구", "서초구"]);
+const featuredServices = new Set(Object.keys(seoulServiceHubs.services));
+const featuredHubPaths = new Set([...featuredDistricts].flatMap(district => {
+  const slug = districtSlugFor(district);
+  return [`${slug}/index.html`, ...[...featuredServices].map(service => `${slug}/${service}/index.html`)];
+}));
+
+async function updatedFeaturedHubs(cases, changedCases, read = getFile) {
+  const routes = new Map();
+  for (const item of changedCases.filter(Boolean)) {
+    if (!featuredDistricts.has(item.district)) continue;
+    const slug = districtSlugFor(item.district);
+    routes.set(`${slug}/index.html`, [item.district, ""]);
+    if (featuredServices.has(item.service)) {
+      routes.set(`${slug}/${item.service}/index.html`, [item.district, item.service]);
+    }
+  }
+  return Promise.all([...routes].map(async ([path, [district, service]]) => {
+    const current = await read(path);
+    const section = /<section class="cases"[^>]*>[\s\S]*?<\/section>/;
+    if (!current || !section.test(current)) throw new Error(`지역 디자인을 보호하기 위해 발행을 중단했습니다: ${path}`);
+    const cards = cases.filter(item => item.district === district && (!service || item.service === service))
+      .sort((a, b) => caseTimestamp(b).localeCompare(caseTimestamp(a)))
+      .map(item => hubCard(item, "/")).join("\n");
+    const replacement = `<section class="cases" aria-labelledby="cases"><h2 id="cases">실제 현장사례</h2>${cards ? `<div class="board-list">${cards}</div>` : '<p>이 지역에서 공개된 해당 작업 기록은 확인되는 대로 연결합니다.</p>'}</section>`;
+    return {path, content: current.replace(section, () => replacement)};
+  }));
+}
 function hubFiles(cases, changedCases) {
   const files = Object.keys(REGION_INFO).map((region)=>({path:`${region}/index.html`,content:regionHub(cases,region)}));
   for (const serviceKey of Object.keys(CORE_SERVICE_SEO)) files.push({path:`services/${serviceKey}/index.html`,content:globalServiceHub(cases,serviceKey)});
@@ -741,7 +769,7 @@ function hubFiles(cases, changedCases) {
   files.push({path: companyHub.PATH, content: companyHub.renderCompanyHub(cases)});
   // A city may have cases both with and without a child district. Its combined
   // city hub replaces the district-only hub, rather than writing the same path twice.
-  const generated = files.filter(file => !serviceHubPaths.has(file.path));
+  const generated = files.filter(file => !serviceHubPaths.has(file.path) && (!changedCases || !featuredHubPaths.has(file.path)));
   generated.push(...serviceHubFiles.filter(file => !changedServiceHubPaths || changedServiceHubPaths.has(file.path)));
   return [...new Map(generated.map(file => [file.path, file])).values()];
 }
@@ -953,6 +981,7 @@ module.exports = async (req, res) => {
       const files = [
         { path: `${c.path}/index.html`, content: article(c) },
         ...hubFiles(cases, [c, old]),
+        ...await updatedFeaturedHubs(cases, [c, old]),
         { path: "field-notes/index.html", content: list },
         { path: "sitemap.xml", content: sitemap },
         { path: "rss.xml", content: rss },
@@ -1000,6 +1029,7 @@ module.exports = async (req, res) => {
       const files = [
         { path: `${path}/index.html`, delete: true },
         ...hubFiles(next, [target]),
+        ...await updatedFeaturedHubs(next, [target]),
         ...(target.thumbnail ? [{path: `${path}/${target.thumbnail.name}`, delete: true}] : []),
         ...(target.cover ? [{path: `${path}/${target.cover.name}`, delete: true}] : []),
         ...target.photos.map((p) => ({

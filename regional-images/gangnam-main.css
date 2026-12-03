@@ -1,0 +1,15 @@
+.regional .home-button { padding:.35rem .7rem; border:1px solid #cfdbe4; border-radius:.4rem; font-weight:750; text-decoration:none; }
+.regional .districts { margin:2.4rem 0; }
+.regional .districts ul { display:flex; flex-wrap:wrap; gap:.45rem; padding:0; margin:.6rem 0 .9rem; list-style:none; }
+.regional .districts li { border:1px solid #dce5e9; border-radius:2rem; padding:.25rem .7rem; background:white; }
+.regional .districts summary { cursor:pointer; color:#345570; font-weight:700; }
+.regional .gangnam-feature { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:clamp(1.15rem,4vw,3rem); padding:clamp(1.15rem,4vw,2.5rem); margin:2rem 0; border-radius:.95rem; }
+.regional .gangnam-feature ol { padding-inline-start:1.25rem; margin:0; }
+.regional .gangnam-feature li + li { margin-top:.75rem; }
+.regional .gangnam-feature figcaption { color:#485c6b; }
+.regional .gangnam-brand { background:#10263f; color:#e0eaf2; }
+.regional .gangnam-brand h2 { color:white; }
+.regional .gangnam-brand .brand-lead { font-size:1.2rem; color:white; font-weight:750; }
+.regional .gangnam-brand figcaption { color:#d8e5f2; }
+@media(max-width:760px){ .regional .gangnam-feature { grid-template-columns:1fr; } }
+@media(max-width:360px){ .regional .site-head .frame { flex-wrap:wrap; padding-block:.55rem; gap:.4rem; } }

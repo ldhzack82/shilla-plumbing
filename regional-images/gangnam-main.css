@@ -23,3 +23,7 @@
 .regional .gangnam-brand figcaption { color:#d8e5f2; }
 @media(max-width:760px){ .regional .gangnam-feature { grid-template-columns:1fr; } }
 @media(max-width:360px){ .regional .site-head .frame { flex-wrap:wrap; padding-block:.55rem; gap:.4rem; } }
+
+.regional .region-cover{position:relative;isolation:isolate;overflow:hidden;border-radius:1rem;container-type:inline-size}
+.regional .region-cover::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,#091a3480 0%,#091a3430 45%,transparent 78%);pointer-events:none}
+.regional .region-cover-title{position:absolute;inset:0;z-index:1;display:grid;place-items:center;color:#fff;font-size:clamp(2.15rem,13cqi,5.7rem);font-weight:900;line-height:1;letter-spacing:.085em;text-shadow:0 2px 8px #0b172b90,0 6px 24px #0b172b85;pointer-events:none}

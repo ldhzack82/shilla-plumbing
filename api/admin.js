@@ -281,6 +281,25 @@ function esc(v = "") {
 function text(v = "") {
   return esc(v).replace(/\r?\n/g, "<br>");
 }
+function closingHtml(value) {
+  const lines = String(value ?? "").split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+  const headings = ["자가진단 및 초기대응", "직접 할 수 있는 해결 팁", "예방법"];
+  const start = lines.indexOf(headings[0]);
+  if (start < 0 || lines.length - start !== 12) return `<p>${text(value)}</p>`;
+
+  const sections = [];
+  for (const [index, heading] of headings.entries()) {
+    const offset = start + index * 4;
+    const items = lines.slice(offset + 1, offset + 4);
+    if (lines[offset] !== heading || items.some((item, number) => !item.startsWith(`${number + 1}. `))) {
+      return `<p>${text(value)}</p>`;
+    }
+    const list = items.map((item) => `<li>${esc(item.slice(3))}</li>`).join("");
+    sections.push(`<h3>${heading}</h3><ol>${list}</ol>`);
+  }
+  const intro = lines.slice(0, start).join("\n");
+  return (intro ? `<p>${text(intro)}</p>` : "") + sections.join("");
+}
 function slug(v = "") {
   return String(v)
     .normalize("NFC")
@@ -610,7 +629,7 @@ ${require("../lib/case-engagement").render()}
 <section data-case-body="intro"><h2>${esc(c.sectionHeadings?.[0] || `${c.district} ${c.neighborhood} ${service}, 현장 도착 후 진단`)}</h2><p>${text(c.intro)}</p></section>
 <section data-case-body="step1"><h2>${esc(c.sectionHeadings?.[1] || '1단계: 증상 확인과 필요한 장비 작업')}</h2><p>${text(c.step1)}</p><figure class="article-image"><img src="${esc(c.photos[0].name)}" width="${c.photos[0].width}" height="${c.photos[0].height}" loading="lazy" alt="${esc(`${c.district} ${c.neighborhood} ${service} ${c.caption1}`)}"><figcaption>${esc(c.caption1)}</figcaption></figure></section>
 <section data-case-body="step2"><h2>${esc(c.sectionHeadings?.[2] || '2단계: 원인 구간 처리와 정상 작동 확인')}</h2><p>${text(c.step2)}</p><figure class="article-image"><img src="${esc(c.photos[1].name)}" width="${c.photos[1].width}" height="${c.photos[1].height}" loading="lazy" alt="${esc(`${c.district} ${c.neighborhood} ${service} ${c.caption2}`)}"><figcaption>${esc(c.caption2)}</figcaption></figure></section>
-<section class="result" data-case-body="closing"><h2>${esc(c.sectionHeadings?.[3] || '작업 결과와 재발 방지 안내')}</h2><p>${text(c.closing)}</p><p><strong>최종 조치:</strong> ${esc(c.result)}</p></section>
+<section class="result" data-case-body="closing"><h2>${esc(c.sectionHeadings?.[3] || '작업 결과와 재발 방지 안내')}</h2>${closingHtml(c.closing)}<p><strong>최종 조치:</strong> ${esc(c.result)}</p></section>
 ${caseVideo.render(c, esc)}
 <section><h2>현장 방문 전 확인하는 비용과 작업 범위</h2><p>신라건축설비는 현장 증상과 배관 구조를 확인한 뒤 필요한 작업과 예상 비용을 안내합니다. 단순 관통으로 해결되는지, 배관내시경·석션·고압세척 또는 ${c.service === "toilet-clog" ? "변기 탈거" : "추가 장비"}가 필요한지는 현장 상태에 따라 달라집니다. 출장비와 야간 작업비, 추가 장비 비용이 발생할 수 있는 경우 작업 전에 먼저 설명하고 동의를 받은 범위에서 진행합니다.</p></section>
 <section><h2>업체를 선택할 때 확인할 사항</h2><p>무조건적인 ‘0원’ 표현보다 실제 작업 범위, 추가 비용 조건, 사용 장비와 사후 대응 기준을 확인하는 것이 중요합니다. 해결되지 않았을 때의 비용 기준과 작업 후 동일 증상 발생 시 점검 범위를 사전에 문의해두면 불필요한 분쟁을 줄일 수 있습니다.</p></section>

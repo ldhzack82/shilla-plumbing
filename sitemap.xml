@@ -31,7 +31,7 @@
 <url><loc>https://shillaplumbing.kr/gwanak/toilet-clog/</loc><lastmod>2026-12-18</lastmod><!-- admin-hub --></url>
 <url><loc>https://shillaplumbing.kr/gwangju/</loc><lastmod>2026-12-18</lastmod><!-- admin-hub --></url>
 <url><loc>https://shillaplumbing.kr/gwangju/sink-clog/</loc><lastmod>2026-09-01</lastmod><!-- admin-hub --></url>
-<url><loc>https://shillaplumbing.kr/gwangjin/</loc><lastmod>2026-12-18</lastmod><!-- admin-hub --></url>
+<url><loc>https://shillaplumbing.kr/gwangjin/</loc><lastmod>2026-12-19</lastmod><!-- admin-hub --></url>
 <url><loc>https://shillaplumbing.kr/gwangjin/drain-clog/</loc><lastmod>2026-10-01</lastmod><!-- admin-hub --></url>
 <url><loc>https://shillaplumbing.kr/gwangjin/toilet-clog/</loc><lastmod>2026-12-18</lastmod><!-- admin-hub --></url>
 <url><loc>https://shillaplumbing.kr/guro/</loc><lastmod>2026-12-18</lastmod><!-- admin-hub --></url>
@@ -95,7 +95,7 @@
 <url><loc>https://shillaplumbing.kr/hwaseong/</loc><lastmod>2026-12-18</lastmod><!-- admin-hub --></url>
 <url><loc>https://shillaplumbing.kr/hwaseong/sink-clog/</loc><lastmod>2026-09-01</lastmod><!-- admin-hub --></url>
 <url><loc>https://shillaplumbing.kr/services/toilet-clog/</loc><lastmod>2026-12-19</lastmod><!-- admin-hub --></url>
-<url><loc>https://shillaplumbing.kr/services/sink-clog/</loc><lastmod>2026-12-18</lastmod><!-- admin-hub --></url>
+<url><loc>https://shillaplumbing.kr/services/sink-clog/</loc><lastmod>2026-12-19</lastmod><!-- admin-hub --></url>
 <url><loc>https://shillaplumbing.kr/services/drain-clog/</loc><lastmod>2026-12-19</lastmod><!-- admin-hub --></url>
 <url><loc>https://shillaplumbing.kr/yongin/</loc><lastmod>2026-12-18</lastmod><!-- admin-hub --></url>
 <url><loc>https://shillaplumbing.kr/ansan/</loc><lastmod>2026-09-29</lastmod><!-- admin-hub --></url>
@@ -5810,7 +5810,7 @@
 
 
 
-  <url><loc>https://shillaplumbing.kr/gwangjin/sink-clog/</loc><lastmod>2026-12-18</lastmod><!-- admin-hub --></url>
+  <url><loc>https://shillaplumbing.kr/gwangjin/sink-clog/</loc><lastmod>2026-12-19</lastmod><!-- admin-hub --></url>
 
 
 
@@ -36546,6 +36546,309 @@
   
   
 
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+  <url><loc>https://shillaplumbing.kr/gwangjin/sink-clog/gwangjin-sink-clog-003/</loc><lastmod>2026-12-19</lastmod><!-- admin-case --></url>
   <url><loc>https://shillaplumbing.kr/namyangju/toilet-clog/namyangju-toilet-clog-003/</loc><lastmod>2026-12-19</lastmod><!-- admin-case --></url>
   <url><loc>https://shillaplumbing.kr/gangdong/high-pressure-cleaning/gangdong-high-pressure-cleaning-002/</loc><lastmod>2026-12-19</lastmod><!-- admin-case --></url>
   <url><loc>https://shillaplumbing.kr/seocho/pipe-work/seocho-pipe-work-001/</loc><lastmod>2026-12-19</lastmod><!-- admin-case --></url>
